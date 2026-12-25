@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone Book & Call Log · Shayan Noorullah</title>
+<meta name="description" content="Contacts kept in alphabetical order, browsable by letter, with a searchable call log of incoming and outgoing calls.">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Phone Book & Call Log</h1><p>Contacts are kept in a letter-indexed table, sorted by name. Data stays in this browser.</p></div>
+    <div class="row"><button id="reset">Reset sample data</button></div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="contacts" class="on">Contacts</button>
+    <button role="tab" data-tab="log">Call log</button>
+  </nav>
+
+  <section id="contacts" class="tab">
+    <div class="row bar">
+      <input id="q" type="search" placeholder="Search name, number or email" aria-label="Search contacts">
+      <button class="primary" id="addBtn">Add contact</button>
+    </div>
+    <div id="letters" class="letters" aria-label="Filter by first letter"></div>
+    <div class="grid split">
+      <div class="card list" id="clist"></div>
+      <form class="card" id="cform" hidden>
+        <h3 id="ftitle">Add contact</h3>
+        <label>Name<input name="name" required maxlength="60"></label>
+        <label>Phone<input name="phone" required inputmode="tel" pattern="[0-9+ -]{7,20}" title="7 to 20 digits"></label>
+        <label>Email<input name="email" type="email"></label>
+        <label>Address<input name="address" maxlength="120"></label>
+        <div class="row"><button class="primary" type="submit">Save</button><button type="button" id="cancel">Cancel</button><button type="button" id="del" class="danger" hidden>Delete</button></div>
+        <hr>
+        <h4>Log a call</h4>
+        <div class="row">
+          <select name="dir" aria-label="Direction"><option value="out">Outgoing</option><option value="in">Incoming</option></select>
+          <input name="mins" type="number" min="0" max="600" value="2" aria-label="Minutes" style="width:90px"><span class="muted">min</span>
+          <button type="button" id="logCall">Add to log</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="log" class="tab" hidden>
+    <div class="row bar">
+      <input id="lq" type="search" placeholder="Search by contact" aria-label="Search call log">
+      <select id="ldir" aria-label="Direction"><option value="">All calls</option><option value="out">Outgoing</option><option value="in">Incoming</option></select>
+      <span id="lsum" class="muted"></span>
+    </div>
+    <div class="card"><table><thead><tr><th>Contact</th><th>Direction</th><th>Date & time</th><th>Duration</th></tr></thead><tbody id="ltable"></tbody></table></div>
+  </section>
+
+  <footer class="foot"><span>Shayan Noorullah</span><a href="https://github.com/ShayanNoorullah/PHONE-BOOK-WITH-CALL-LOG-SYSTEM-USING-C-">Source on GitHub</a><a href="https://shayannoorullah.tech">shayannoorullah.tech</a></footer>
+</div>
+<script src="seed.js"></script><script src="app.js"></script>
+</body>
+</html>
